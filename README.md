@@ -1,4 +1,4 @@
-# Speech2Text
+# LAS Speech Recognition
 
 An attention-based speech recognition project in PyTorch, organized from a coursework notebook into separate data, model, training, and command-line modules. The model converts sequences of acoustic features into character transcripts using a Listen, Attend and Spell architecture.
 
