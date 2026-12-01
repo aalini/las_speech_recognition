@@ -1,6 +1,6 @@
 # LAS Speech Recognition
 
-An attention-based speech recognition project in PyTorch, organized from a coursework notebook into separate data, model, training, and command-line modules. The model converts sequences of acoustic features into character transcripts using a Listen, Attend and Spell architecture.
+An attention-based speech recognition system in PyTorch. The model converts sequences of acoustic features into character transcripts using a Listen, Attend and Spell architecture, with separate modules for data loading, modeling, training, and command-line workflows.
 
 ## Model
 
@@ -30,11 +30,11 @@ python -m pip install torch numpy
 python main.py --help
 ```
 
-The refactor was checked with Python 3.12, PyTorch 2.11.0, and NumPy 2.3.2. Commands use CUDA when available and otherwise use the CPU; pass `--device cpu` to select the CPU explicitly.
+Validated with Python 3.12, PyTorch 2.11.0, and NumPy 2.3.2. Commands use CUDA when available and otherwise use the CPU; pass `--device cpu` to select the CPU explicitly.
 
 ## Data
 
-The input files follow the original NumPy dataset format:
+Speech features and transcripts are stored in NumPy files:
 
 ```text
 data/
@@ -106,10 +106,10 @@ The CSV has columns `Id,Predicted`, with zero-based IDs in the input file's orde
 
 Use `python main.py train --help` for architecture and training options, including `--input-dim`, `--hidden-dim`, `--key-size`, `--value-size`, `--dropout`, and `--teacher-forcing`.
 
-## Original checkpoints and validation
+## Checkpoints and validation
 
-Original notebook state dictionaries can be loaded with matching architecture flags. Their parameter names and default tensor shapes are preserved. The refactor corrects the notebook's attention padding mask, start-token initialization, and propagation of model settings, so predictions can differ even when the weights are the same.
+Checkpoints created by the training command store the architecture settings needed to restore the model. Weights-only state dictionaries can also be loaded by supplying architecture flags that match the saved parameters.
 
-Checks covered synthetic variable-length training and inference, padding masks, end-token handling, checkpoint compatibility, and command-line training, evaluation, prediction, and resuming. Full dataset accuracy has not been re-evaluated. Datasets, trained weights, notebooks, and generated predictions are not included in this repository.
+Validation checks cover synthetic variable-length training and inference, padding masks, end-token handling, checkpoint loading, and command-line training, evaluation, prediction, and resuming. Full dataset benchmark results are not provided. Datasets, trained weights, and generated predictions are not included in this repository.
 
-The locked-dropout implementation is adapted from [Salesforce's AWD-LSTM language model](https://github.com/salesforce/awd-lstm-lm/blob/master/locked_dropout.py), as credited in the original notebook.
+The locked-dropout implementation is adapted from [Salesforce's AWD-LSTM language model](https://github.com/salesforce/awd-lstm-lm/blob/master/locked_dropout.py).
